@@ -1,0 +1,45 @@
+{% extends "business_sites/base.html" %}
+{% load static %}
+{% block title %}{{ site.title }}: {{ site.hero }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1>{{ site.hero }}</h1>
+      <p class="lead">{{ site.description }}</p>
+    </div>
+    <form class="builder" action="{% url 'contact' %}" method="get" data-cake>
+      <div class="stage">{% if site.cover_image_url %}<img class="cover" src="{{ site.cover_image_url }}" alt="">{% else %}<svg viewBox="0 0 320 300" role="img" aria-label="Tanlangan tort ko‘rinishi"><ellipse cx="160" cy="278" rx="150" ry="14" fill="#e9bfc9"/><ellipse cx="160" cy="272" rx="138" ry="10" fill="#fff"/><g id="cake"></g></svg>{% endif %}</div>
+      <fieldset class="sizes"><legend>Hajmi</legend>
+        <label><input type="radio" name="cake_size" value="Bento (2–3 kishi)" data-tiers="0"><span>Bento</span></label>
+        <label><input type="radio" name="cake_size" value="1 qavat (8–10 kishi)" data-tiers="1" checked><span>1 qavat</span></label>
+        <label><input type="radio" name="cake_size" value="2 qavat (20–25 kishi)" data-tiers="2"><span>2 qavat</span></label>
+        <label><input type="radio" name="cake_size" value="3 qavat (40 kishigacha)" data-tiers="3"><span>3 qavat</span></label>
+      </fieldset>
+      <fieldset class="flavors"><legend>Ta’mi</legend>
+        <label><input type="radio" name="flavor" value="Vanil va qulupnay" data-sponge="#f2d49b" data-cream="#ffd1dc" checked><span style="--c:#f2d49b">Vanil</span></label>
+        <label><input type="radio" name="flavor" value="Shokolad" data-sponge="#6b3a26" data-cream="#c9906b"><span style="--c:#6b3a26">Shokolad</span></label>
+        <label><input type="radio" name="flavor" value="Qizil baxmal" data-sponge="#a3202e" data-cream="#fff4ef"><span style="--c:#a3202e">Qizil baxmal</span></label>
+        <label><input type="radio" name="flavor" value="Pista" data-sponge="#b5cc86" data-cream="#fff7e8"><span style="--c:#b5cc86">Pista</span></label>
+      </fieldset>
+      <label class="date"><span>Qaysi kunga?</span><input type="date" name="event_date"></label>
+      <button class="btn" type="submit">Shu tortni so‘rash</button>
+    </form>
+  </div>
+</section>
+<section class="wrap block">
+  <div class="block-head"><h2>Bugungi vitrina</h2><p>Pishiriqlarni do‘kondan oling, tortlarni oldindan buyurtma qiling.</p></div>
+  {% include "business_sites/_items.html" %}
+</section>
+<section class="plan wrap block">
+  <h2>Bayramgacha qancha vaqt qoldi?</h2>
+  <ol class="plan-line">
+    <li><b>5 kun oldin</b><span>Ko‘p qavatli tort: dizayn va ta’mni kelishamiz.</span></li>
+    <li><b>2 kun oldin</b><span>Bir qavatli va bento tortlar uchun oxirgi muddat.</span></li>
+    <li><b>1 kun oldin</b><span>Shirinlik qutisi va pishiriqlar to‘plami.</span></li>
+    <li><b>Bayram kuni</b><span>Tortni do‘kondan olasiz yoki yetkazib beramiz.</span></li>
+  </ol>
+</section>
+{% include "business_sites/_faq.html" %}
+{% include "business_sites/_visit.html" %}
+{% endblock %}

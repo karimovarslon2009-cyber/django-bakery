@@ -1,0 +1,33 @@
+/* Nonvoyxona va qandolat: qandolat vitrinasi: pushti glazur va shokolad ranglari, Yeseva One sarlavhalari, vitrina tokchasi ko‘rinishidagi katalog. */
+:root{--bg:#fff6f7;--surface:#fff;--ink:#3b1d14;--muted:#7a5649;--line:#f1cfd6;--pink:#ffdbe3;--pista:#cfe0a8;--radius:22px;--btn-radius:999px;--display:"Yeseva One",Georgia,serif;--body:"Mulish",system-ui,sans-serif}
+h1,h2,h3,h4{font-weight:400}h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.05}
+.top{background:var(--bg);border-bottom:1px solid var(--line)}
+.hero{padding-block:clamp(30px,5vw,70px);background:radial-gradient(circle at 80% 30%,#ffe3ea 0 32%,transparent 33%),var(--bg)}
+.hero-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,60px);align-items:center}
+.hero-copy{display:grid;gap:20px}
+.builder{background:var(--surface);border-radius:32px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:1fr 1fr;gap:18px;box-shadow:0 30px 60px -30px #c2185b55;border:1px solid var(--line)}
+.stage{grid-column:1/-1;background:linear-gradient(#ffeef2,#fff);border-radius:24px;padding:10px 20px 0;display:grid;place-items:center}.stage svg{width:min(100%,380px)}.stage .cover{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.tier{animation:drop .45s cubic-bezier(.3,1.4,.5,1) both}@keyframes drop{from{transform:translateY(-16px);opacity:0}}
+.builder fieldset{border:0}.builder legend{font:400 1.15rem var(--display);margin-bottom:8px}
+.sizes,.flavors{display:flex;flex-wrap:wrap;gap:8px}.sizes legend,.flavors legend{width:100%}
+.builder fieldset label{position:relative}.builder fieldset input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.builder fieldset span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;background:#fff}
+.flavors span::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0002}
+.builder input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff}.builder input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.date{display:grid;gap:6px;font-weight:600}.builder .btn{align-self:end}
+.items{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.group-title{font-size:1.6rem;display:flex;align-items:center;gap:14px}.group-title::after{content:"";flex:1;height:10px;background:radial-gradient(circle,var(--line) 3px,transparent 4px) 0 0/16px 10px}
+.item{background:var(--surface);border-radius:var(--radius);padding:22px;display:grid;gap:8px;align-content:start;border:1px solid var(--line);overflow:hidden}
+.item::before{content:"";height:84px;margin:-22px -22px 6px;background:radial-gradient(ellipse 60% 50% at 50% 100%,#fff 0 98%,transparent) bottom/100% 40px no-repeat,var(--pink)}
+.group:nth-child(2) .item::before{background-color:#fde9c9}.group:nth-child(3) .item::before{background-color:var(--pista)}
+.item:has(.item-img)::before{display:none}.item-img{margin:-22px -22px 6px;width:calc(100% + 44px);border-radius:0}
+.item-name{font:400 1.4rem var(--display)}.item-meta{order:3}.item-price{font-size:1.15rem;order:4}.item-link{order:5;color:var(--accent)}
+.plan-line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.plan-line li{background:var(--surface);border-radius:var(--radius);padding:22px;display:grid;gap:8px;border-top:6px solid var(--accent)}.plan-line li:last-child{background:var(--ink);color:#fff;border-color:var(--pista)}
+.plan-line b{font:400 1.45rem var(--display)}
+.faq summary{font-family:var(--display);font-weight:400;font-size:1.2rem}
+.visit{background:var(--pink)}.foot{background:var(--ink);color:#fff1f4}
+.page-head{text-align:center}.page-head p{margin-inline:auto}.page-catalog .tools{justify-content:center}
+.form{background:#fff;border-radius:28px;padding:clamp(20px,3vw,34px)}
+@media(max-width:900px){.hero-in{grid-template-columns:minmax(0,1fr)}.plan-line{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.builder{grid-template-columns:minmax(0,1fr)}.plan-line{grid-template-columns:minmax(0,1fr)}}
